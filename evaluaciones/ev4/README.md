@@ -4,7 +4,7 @@ Sistema de gestión de pacientes y tratamientos odontológicos desarrollado en *
 
 ## Integrantes
 - **Ignacio Romero** (`@ElZopilotex`) — Arquitectura base, JDBC/DAOs, Modelo de Tratamientos, Controladores y Vistas JavaFX.
-- **[Nombre de tu compañera]** (`@[usuario-github]`) — Excepciones personalizadas, Entidad `Paciente` y apoyo en datos/estilos.
+- **Daniela Cuevas** (`@`) — Excepciones personalizadas, Entidad `Paciente` y apoyo en datos/estilos.
 - **Docente:** **Carlos F. Martínez Sánchez**
 
 ---
