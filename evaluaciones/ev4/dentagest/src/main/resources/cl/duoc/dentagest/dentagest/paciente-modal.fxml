@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14" prefWidth="760" prefHeight="540" stylesheets="@styles.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.dentagest.dentagest.controller.PacienteModalController">
+
+    <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="10">
+        <VBox>
+            <Label text="Gestión de Pacientes" styleClass="header-title"/>
+            <Label text="Registro, actualización y consulta de pacientes de la clínica" styleClass="header-subtitle"/>
+        </VBox>
+    </HBox>
+    <VBox spacing="12" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="4" right="20" bottom="16" left="20"/>
+        </padding>
+        <VBox styleClass="card" spacing="10">
+            <Label text="Datos del Paciente" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #0d47a1;"/>
+
+            <GridPane hgap="12" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="22"/>
+                    <ColumnConstraints percentWidth="38"/>
+                    <ColumnConstraints percentWidth="40"/>
+                </columnConstraints>
+
+                <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="RUT *"/>
+                    <TextField fx:id="txtRut" promptText="12345678-5"/>
+                </VBox>
+
+                <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Nombre Completo *"/>
+                    <TextField fx:id="txtNombre" promptText="Ej: Camila Soto Pérez"/>
+                </VBox>
+
+                <VBox spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label text="Teléfono"/>
+                    <TextField fx:id="txtTelefono" promptText="+56 9 1234 5678"/>
+                </VBox>
+
+                <VBox spacing="4" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                    <Label text="Correo Electrónico"/>
+                    <TextField fx:id="txtCorreo" promptText="paciente@correo.cl"/>
+                </VBox>
+
+                <HBox spacing="8" alignment="BOTTOM_RIGHT" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                    <Button fx:id="btnGuardar" text="Guardar" styleClass="btn-primary" onAction="#handleGuardar"/>
+                    <Button text="Limpiar" styleClass="btn-secondary" onAction="#handleLimpiar"/>
+                    <Button fx:id="btnEliminar" text="Eliminar" styleClass="btn-danger" onAction="#handleEliminar" disable="true"/>
+                </HBox>
+            </GridPane>
+        </VBox>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Buscar:"/>
+            <TextField fx:id="txtBuscar" promptText="Filtrar por RUT o nombre..." HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <TableView fx:id="tablaPacientes" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+                <TableColumn fx:id="colRut" text="RUT" prefWidth="120"/>
+                <TableColumn fx:id="colNombre" text="Nombre Completo" prefWidth="230"/>
+                <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="130"/>
+                <TableColumn fx:id="colCorreo" text="Correo" prefWidth="180"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
