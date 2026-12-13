@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1080" prefHeight="680" stylesheets="@styles.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.dentagest.dentagest.controller.MainController">
+
+    <!-- Barra Superior -->
+    <top>
+        <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="16">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="DentaGest — Sistema de Gestión Clínica Odontológica" styleClass="header-title"/>
+                <Label text="Control de tratamientos, pacientes y facturación clínica" styleClass="header-subtitle"/>
+            </VBox>
+            <Button text="Gestionar Pacientes" styleClass="btn-secondary" onAction="#handleAbrirPacientes"/>
+            <Button text="+ Nuevo Tratamiento" styleClass="btn-primary" onAction="#handleNuevoTratamiento"/>
+        </HBox>
+    </top>
+
+    <!-- Contenido Central -->
+    <center>
+        <VBox spacing="16">
+            <padding>
+                <Insets top="18" right="24" bottom="18" left="24"/>
+            </padding>
+
+            <!-- Tarjetas KPI -->
+            <HBox spacing="16">
+                <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="4">
+                    <Label text="TOTAL TRATAMIENTOS" styleClass="kpi-title"/>
+                    <Label fx:id="lblTotalTratamientos" text="0" styleClass="kpi-value"/>
+                </VBox>
+
+                <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="4">
+                    <Label text="TOTAL FACTURADO (POLIMÓRFICO)" styleClass="kpi-title"/>
+                    <Label fx:id="lblTotalFacturado" text="\$0" styleClass="kpi-value"/>
+                </VBox>
+
+                <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="4">
+                    <Label text="SIMULADOR DESCUENTO CONVENIO (%)" styleClass="kpi-title"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtDescuento" promptText="Ej: 10" prefWidth="70"/>
+                        <Label fx:id="lblTotalConDescuento" text="\$0" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #2e7d32;"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- Barra de Filtros y Acciones -->
+            <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código, RUT o nombre de paciente..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="150"/>
+                <ComboBox fx:id="cmbFiltroEstado" prefWidth="150"/>
+                <Button text="Limpiar Filtros" styleClass="btn-secondary" onAction="#handleLimpiarFiltros"/>
+                <Separator orientation="VERTICAL"/>
+                <Button fx:id="btnEditar" text="Editar" styleClass="btn-secondary" onAction="#handleEditarTratamiento" disable="true"/>
+                <Button fx:id="btnEliminar" text="Eliminar" styleClass="btn-danger" onAction="#handleEliminarTratamiento" disable="true"/>
+            </HBox>
+
+            <!-- Tabla Principal -->
+            <TableView fx:id="tablaTratamientos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="105"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110"/>
+                    <TableColumn fx:id="colPaciente" text="Paciente (RUT - Nombre)" prefWidth="235"/>
+                    <TableColumn fx:id="colPieza" text="Pieza" prefWidth="65"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle Clínico" prefWidth="185"/>
+                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="100"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                    <TableColumn fx:id="colCostoFinal" text="Costo Final" prefWidth="115"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
