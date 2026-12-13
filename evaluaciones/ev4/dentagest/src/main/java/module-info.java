@@ -11,7 +11,7 @@ module cl.duoc.dentagest.dentagest {
     exports cl.duoc.dentagest.dentagest.controller;
     exports cl.duoc.dentagest.dentagest.model;
     exports cl.duoc.dentagest.dentagest.dao;
+    exports cl.duoc.dentagest.dentagest.repository;
     exports cl.duoc.dentagest.dentagest.exception;
     exports cl.duoc.dentagest.dentagest.util;
-    //exports cl.duoc.dentagest.dentagest.repository;
 }
