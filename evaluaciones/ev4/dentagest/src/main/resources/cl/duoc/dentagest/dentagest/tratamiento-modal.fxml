@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14" prefWidth="520" stylesheets="@styles.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.dentagest.dentagest.controller.TratamientoModalController">
+
+    <HBox styleClass="header-bar" alignment="CENTER_LEFT">
+        <VBox>
+            <Label fx:id="lblTituloModal" text="Nuevo Tratamiento" styleClass="header-title"/>
+            <Label text="Complete los datos clínicos y financieros del procedimiento" styleClass="header-subtitle"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="12" styleClass="card">
+        <VBox.margin>
+            <Insets top="4" right="20" bottom="16" left="20"/>
+        </VBox.margin>
+
+        <GridPane hgap="12" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Código (TRTO-XXXX) *"/>
+                <TextField fx:id="txtCodigo" promptText="Ej: TRTO-0001"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Tipo de Tratamiento *"/>
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                <Label text="Paciente *"/>
+                <ComboBox fx:id="cmbPaciente" maxWidth="Infinity" promptText="Seleccione un paciente..."/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <Label text="Pieza Dental (11 - 48) *"/>
+                <TextField fx:id="txtPieza" promptText="Ej: 16"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Label text="Costo Base ($) *"/>
+                <TextField fx:id="txtCostoBase" promptText="Ej: 45000"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <Label text="Fecha de Realización *"/>
+                <DatePicker fx:id="dpFecha" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <Label text="Estado *"/>
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity"/>
+            </VBox>
+            <VBox fx:id="boxLimpieza" spacing="4" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                <CheckBox fx:id="chkFluor" text="Incluye aplicación de flúor (+$15.000)"/>
+            </VBox>
+            <VBox fx:id="boxOrtodoncia" spacing="4" visible="false" managed="false"
+                  GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                <Label text="Duración del tratamiento (meses) *"/>
+                <TextField fx:id="txtDuracionMeses" promptText="Ej: 18 (sobre 12 meses agrega $5.000/mes extra)"/>
+            </VBox>
+        </GridPane>
+        <Separator/>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Cancelar" styleClass="btn-secondary" onAction="#handleCancelar"/>
+            <Button fx:id="btnGuardar" text="Guardar Tratamiento" styleClass="btn-primary" onAction="#handleGuardar"/>
+        </HBox>
+    </VBox>
+</VBox>
