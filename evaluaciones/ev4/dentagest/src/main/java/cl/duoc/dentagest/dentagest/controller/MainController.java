@@ -46,7 +46,7 @@ public class MainController {
     @FXML private TableColumn<Tratamiento, String> colCodigo;
     @FXML private TableColumn<Tratamiento, String> colTipo;
     @FXML private TableColumn<Tratamiento, String> colPaciente;
-    @FXML private TableColumn<Tratamiento, Integer> colPieza;
+    @FXML private TableColumn<Tratamiento, String> colPieza;
     @FXML private TableColumn<Tratamiento, String> colDetalle;
     @FXML private TableColumn<Tratamiento, LocalDate> colFecha;
     @FXML private TableColumn<Tratamiento, String> colEstado;
@@ -93,7 +93,10 @@ public class MainController {
                     cell.getValue().getPaciente().getRut() + " - " + cell.getValue().getPaciente().getNombreCompleto()
             );
         });
-        colPieza.setCellValueFactory(new PropertyValueFactory<>("piezaDental"));
+        colPieza.setCellValueFactory(cell -> {
+            int pieza = cell.getValue().getPiezaDental();
+            return new SimpleStringProperty(pieza == 0 ? "Boca completa" : String.valueOf(pieza));
+        });
         colDetalle.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getDetalleEspecifico()));
         colFecha.setCellValueFactory(new PropertyValueFactory<>("fechaRealizacion"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));

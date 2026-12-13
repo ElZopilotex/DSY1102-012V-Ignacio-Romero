@@ -79,7 +79,7 @@ public class Validador {
     }
 
     public static void validarPiezaDental(int pieza) throws DatoInvalidoException {
-        if (pieza < 11 || pieza > 48) {
+        if (pieza < 0 || pieza > 85) {
             throw new DatoInvalidoException("La pieza dental " + pieza + " debe estar entre 11 y 48.");
         }
     }

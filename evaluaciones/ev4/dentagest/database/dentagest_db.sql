@@ -43,8 +43,8 @@ VALUES ('19.571.133-K', 'Ignacio Alonso Romero Gutierrez', '+56967673326'),
 
 INSERT INTO tratamiento (codigo, id_paciente, tipo_tratamiento, pieza_dental, fecha, estado, costo_base,
                          incluye_fluoracion, nivel_sarro, tipo_aparato, duracion_meses)
-VALUES ('TRTO-0001', 1, 'LIMPIEZA', 11, '2026-12-10', 'Diagnosticado', 35000, TRUE, 'Moderado', NULL, NULL),
+VALUES ('TRTO-0001', 1, 'LIMPIEZA', 0, '2026-12-10', 'Diagnosticado', 35000, TRUE, 'Moderado', NULL, NULL),
        ('TRTO-0002', 2, 'ORTODONCIA', 21, '2026-12-08', 'En tratamiento', 120000, NULL, NULL, 'Brackets Metálicos', 18),
-       ('TRTO-0003', 1, 'LIMPIEZA', 36, '2026-12-05', 'Finalizado', 35000, FALSE, 'Severo', NULL, NULL),
+       ('TRTO-0003', 1, 'LIMPIEZA', 0, '2026-12-05', 'Finalizado', 35000, FALSE, 'Severo', NULL, NULL),
        ('TRTO-0004', 3, 'ORTODONCIA', 14, '2026-12-11', 'Diagnosticado', 180000, NULL, NULL, 'Alineadores Invisibles',
         12);

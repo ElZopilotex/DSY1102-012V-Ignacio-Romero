@@ -11,14 +11,7 @@ import cl.duoc.dentagest.dentagest.repository.TratamientoRepository;
 import cl.duoc.dentagest.dentagest.util.Validador;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListCell;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -56,6 +49,9 @@ public class TratamientoModalController {
 
         dpFecha.setValue(LocalDate.now());
 
+        txtPieza.setPromptText("0 = Boca completa (o N° pieza FDI, ej: 11)");
+        txtPieza.setTooltip(new Tooltip("Ingrese 0 para limpieza o tratamiento de boca completa, o el número de pieza dental (11 a 85)."));
+
         configurarComboPacientes();
 
         cmbTipo.valueProperty().addListener((obs, ant, nuevo) -> actualizarCamposPorTipo(nuevo));
@@ -86,6 +82,10 @@ public class TratamientoModalController {
 
         boxOrtodoncia.setVisible(!esLimpieza);
         boxOrtodoncia.setManaged(!esLimpieza);
+
+        if (tratamientoEditar == null && esLimpieza && txtPieza.getText().isBlank()) {
+            txtPieza.setText("0");
+        }
     }
 
     public void setRepositorios(TratamientoRepository tratamientoRepo, PacienteRepository pacienteRepo) {
@@ -150,7 +150,7 @@ public class TratamientoModalController {
             try {
                 pieza = Integer.parseInt(txtPieza.getText().trim());
             } catch (NumberFormatException e) {
-                throw new DatoInvalidoException("La pieza dental debe ser un número entero válido.");
+                throw new DatoInvalidoException("La pieza dental debe ser un número entero válido (0 para boca completa).");
             }
             Validador.validarPiezaDental(pieza);
 
