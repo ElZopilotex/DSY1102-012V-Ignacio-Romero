@@ -12,8 +12,9 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PacienteDAO {
+public class PacienteDAO implements IPacienteDAO {
 
+    @Override
     public void insertar(Paciente paciente) throws PersistenciaException {
         String sql = "INSERT INTO paciente (rut, nombre_completo, telefono, correo) VALUES (?, ?, ?, ?)";
         Connection conn = null;
@@ -40,6 +41,7 @@ public class PacienteDAO {
         }
     }
 
+    @Override
     public List<Paciente> listarTodos() throws PersistenciaException {
         String sql = "SELECT id_paciente, rut, nombre_completo, telefono, correo "
                 + "FROM paciente ORDER BY nombre_completo";
@@ -62,6 +64,7 @@ public class PacienteDAO {
         return lista;
     }
 
+    @Override
     public Paciente buscarPorRut(String rut) throws PersistenciaException {
         String sql = "SELECT id_paciente, rut, nombre_completo, telefono, correo "
                 + "FROM paciente WHERE rut = ?";
@@ -86,6 +89,7 @@ public class PacienteDAO {
         return paciente;
     }
 
+    @Override
     public void actualizar(Paciente paciente) throws PersistenciaException {
         String sql = "UPDATE paciente SET nombre_completo = ?, telefono = ?, correo = ? WHERE id_paciente = ?";
         Connection conn = null;
@@ -101,6 +105,24 @@ public class PacienteDAO {
         } catch (SQLException e) {
             throw new PersistenciaException("Error al actualizar el paciente con id "
                     + paciente.getIdPaciente() + ": " + e.getMessage(), e);
+        } finally {
+            cerrarRecursos(null, ps, conn);
+        }
+    }
+
+    @Override
+    public boolean eliminar(int idPaciente) throws PersistenciaException {
+        String sql = "DELETE FROM paciente WHERE id_paciente = ?";
+        Connection conn = null;
+        PreparedStatement ps = null;
+        try {
+            conn = ConexionBD.getConnection();
+            ps = conn.prepareStatement(sql);
+            ps.setInt(1, idPaciente);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar el paciente con id " + idPaciente
+                    + " (verifique si tiene tratamientos asociados): " + e.getMessage(), e);
         } finally {
             cerrarRecursos(null, ps, conn);
         }

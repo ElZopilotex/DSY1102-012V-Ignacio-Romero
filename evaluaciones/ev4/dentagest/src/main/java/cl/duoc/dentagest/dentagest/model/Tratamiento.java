@@ -84,4 +84,13 @@ public abstract class Tratamiento implements Facturable {
     public void setEstado(String estado) {
         this.estado = estado;
     }
+
+    public double calcularCostoFinal(double porcentajeDescuento) {
+        double total = calcularCostoFinal();
+        if (porcentajeDescuento > 0 && porcentajeDescuento <= 100) {
+            return total - (total * (porcentajeDescuento / 100.0));
+        }
+        return total;
+    }
+
 }
