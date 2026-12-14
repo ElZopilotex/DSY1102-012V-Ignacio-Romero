@@ -64,7 +64,8 @@
                 <columns>
                     <TableColumn fx:id="colCodigo" text="Código" prefWidth="105"/>
                     <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110"/>
-                    <TableColumn fx:id="colPaciente" text="Paciente (RUT - Nombre)" prefWidth="235"/>
+                    <TableColumn fx:id="colRut" prefWidth="115.0" text="RUT" />
+                    <TableColumn fx:id="colPaciente" prefWidth="240.0" text="Paciente" />
                     <TableColumn fx:id="colPieza" text="Pieza" prefWidth="65"/>
                     <TableColumn fx:id="colDetalle" text="Detalle Clínico" prefWidth="185"/>
                     <TableColumn fx:id="colFecha" text="Fecha" prefWidth="100"/>

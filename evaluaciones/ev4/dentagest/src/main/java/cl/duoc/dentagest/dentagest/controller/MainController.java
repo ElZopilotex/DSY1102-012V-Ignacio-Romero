@@ -46,6 +46,7 @@ public class MainController {
     @FXML private TableColumn<Tratamiento, String> colCodigo;
     @FXML private TableColumn<Tratamiento, String> colTipo;
     @FXML private TableColumn<Tratamiento, String> colPaciente;
+    @FXML private TableColumn<Tratamiento, String> colRut;
     @FXML private TableColumn<Tratamiento, String> colPieza;
     @FXML private TableColumn<Tratamiento, String> colDetalle;
     @FXML private TableColumn<Tratamiento, LocalDate> colFecha;
@@ -81,17 +82,20 @@ public class MainController {
             boolean haySeleccion = sel != null;
             btnEditar.setDisable(!haySeleccion);
             btnEliminar.setDisable(!haySeleccion);
+            actualizarKpis();
         });
     }
 
     private void configurarColumnas() {
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colTipo.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getTipoTratamiento()));
+        colRut.setCellValueFactory(cell -> {
+            if (cell.getValue().getPaciente() == null) return new SimpleStringProperty("-");
+            return new SimpleStringProperty(cell.getValue().getPaciente().getRut());
+        });
         colPaciente.setCellValueFactory(cell -> {
             if (cell.getValue().getPaciente() == null) return new SimpleStringProperty("Sin paciente");
-            return new SimpleStringProperty(
-                    cell.getValue().getPaciente().getRut() + " - " + cell.getValue().getPaciente().getNombreCompleto()
-            );
+            return new SimpleStringProperty(cell.getValue().getPaciente().getNombreCompleto());
         });
         colPieza.setCellValueFactory(cell -> {
             int pieza = cell.getValue().getPiezaDental();
@@ -162,9 +166,10 @@ public class MainController {
         }
 
         final double desc = porcentajeDescuento;
-        double totalConDescuento = listaTratamientos.stream()
-                .mapToDouble(t -> t.calcularCostoFinal(desc))
-                .sum();
+        Tratamiento seleccionado = tablaTratamientos.getSelectionModel().getSelectedItem();
+        double totalConDescuento = (seleccionado != null)
+                ? seleccionado.calcularCostoFinal(desc)
+                : listaTratamientos.stream().mapToDouble(t -> t.calcularCostoFinal(desc)).sum();
 
         lblTotalConDescuento.setText(formatoMoneda.format(totalConDescuento));
     }
@@ -257,6 +262,7 @@ public class MainController {
         txtBuscar.clear();
         cmbFiltroTipo.setValue("TODOS LOS TIPOS");
         cmbFiltroEstado.setValue("TODOS LOS ESTADOS");
+        tablaTratamientos.getSelectionModel().clearSelection();
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {

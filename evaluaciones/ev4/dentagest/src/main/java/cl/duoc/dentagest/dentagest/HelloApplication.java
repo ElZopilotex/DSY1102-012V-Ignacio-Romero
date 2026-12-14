@@ -24,7 +24,7 @@ public class HelloApplication extends Application {
         TratamientoRepository tratamientoRepository = new TratamientoRepository(tratamientoDAO);
 
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("main-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load());
+        Scene scene = new Scene(fxmlLoader.load(), 1180, 680);
 
         MainController mainController = fxmlLoader.getController();
         mainController.setRepositorios(tratamientoRepository, pacienteRepository);
